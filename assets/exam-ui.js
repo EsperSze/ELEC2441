@@ -1,6 +1,18 @@
 (() => {
   const panel = document.getElementById('mcq');
-  const papers = window.elecExamPapers;
+  const papers = window.elecExamPapers.flatMap(original => {
+    const practiceYear = original.year + 'b';
+    const practice = {
+      year: practiceYear,
+      label: practiceYear + ' · Practice paper',
+      section: practiceYear + ' · Matches ' + original.year + ' ' + original.section + ' in order',
+      marks: original.marks,
+      items: original.items.map(({n, slide}) => ({
+        n, slide, ...window.elecExamVariants[original.year + '-' + n]
+      }))
+    };
+    return [original, practice];
+  });
   const selector = panel.querySelector('select');
   const form = panel.querySelector('form');
   const list = panel.querySelector('.quiz-questions');
@@ -117,7 +129,7 @@
     }
   }
 
-  for (const p of papers) selector.add(new Option(p.year + ' final', p.year));
+  for (const p of papers) selector.add(new Option(p.label || p.year + ' · Past paper', p.year));
   selector.addEventListener('change', render);
   form.addEventListener('submit', event => {
     event.preventDefault();
