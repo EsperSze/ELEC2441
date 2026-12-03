@@ -1,5 +1,5 @@
 main > section[id^="lt"] > h1:has(+ .reading-toggle) { margin-bottom: .6rem; }
-.reading-toggle, #mcq button, #mcq select { font: inherit; cursor: pointer; }
+.reading-toggle, .quiz-panel button, .quiz-panel select { font: inherit; cursor: pointer; }
 .reading-toggle { padding: .35rem .7rem; border-radius: 6px; background: white; color: var(--accent); border: 1px solid #c8d7d8; font-size: .85rem; margin: 0 0 1rem; }
 main .topic > :is(p, ul, ol, dl) { max-width: 76ch; line-height: 1.7; }
 main .topic > :is(h3, h4) { margin: 1.4rem 0 .45rem; line-height: 1.35; }
@@ -12,12 +12,13 @@ main .topic .study-pairs { margin: 1rem 0; }
 .study-pairs dd { margin: .15rem 0 .65rem; }
 main .section-heading:not(:first-child) { margin-top: 1.35rem; }
 @media print { .reading-toggle { display: none; } }
-#mcq { max-width: 52rem; margin: auto; }
-#mcq h1 { margin-bottom: .7rem; }
-#mcq p { max-width: 72ch; }
+.quiz-panel { max-width: 52rem; margin: auto; }
+.quiz-panel h1 { margin-bottom: .7rem; }
+.quiz-panel p { max-width: 72ch; }
 .quiz-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin: 1.4rem 0 .5rem; }
+.quiz-controls select { max-width: 100%; }
 .quiz-controls label { font-weight: 650; }
-#mcq select, .quiz-retry { border: 1px solid #b6c4cb; border-radius: 6px; padding: .45rem .8rem; background: white; color: var(--ink); }
+.quiz-panel select, .quiz-retry { border: 1px solid #b6c4cb; border-radius: 6px; padding: .45rem .8rem; background: white; color: var(--ink); }
 .quiz-rules, .quiz-progress, .quiz-source { color: #4c6070; font-size: .9rem; }
 .quiz-card { min-width: 0; margin: 1.4rem 0; padding: .65rem clamp(.85rem, 3vw, 1.5rem) 1.1rem; border: 1px solid var(--line); border-radius: 10px; background: white; }
 .quiz-card legend { padding: 0 .4rem; font-size: .95rem; color: var(--accent); font-weight: 700; }
