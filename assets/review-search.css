@@ -1,0 +1,73 @@
+.review-heading, .search-toolbar, .search-fields {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+#open-review-search, #review-search button, .search-fields select {
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #bbc9cf;
+  border-radius: .45rem;
+  padding: .35rem .7rem;
+  cursor: pointer;
+}
+#open-review-search { color: var(--accent); font-weight: 650; }
+#open-review-search kbd {
+  font: .78rem monospace;
+  border: 1px solid var(--line);
+  border-radius: .2rem;
+  padding: 0 .25rem;
+  margin-left: .4rem;
+}
+#review-search {
+  width: min(46rem, calc(100vw - 2rem));
+  max-height: min(78dvh, 48rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  box-shadow: 0 1rem 4rem #172b3b33;
+  color: var(--ink);
+}
+#review-search[open] { display: flex; flex-direction: column; }
+#review-search::backdrop { background: rgb(20 36 50 / 45%); }
+.search-toolbar, .search-fields, .search-status { padding-inline: 1.2rem; flex: none; }
+.search-toolbar { padding-block: 1rem .75rem; }
+.search-fields input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  padding: .55rem .65rem;
+  border: 1px solid #879ca7;
+  border-radius: .4rem;
+}
+.search-fields select { padding-block: .55rem; }
+#review-search :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.search-status { margin: .75rem 0; color: #465b6c; font-size: .88rem; }
+.search-results { overflow: auto; overscroll-behavior: contain; }
+.search-results ul { list-style: none; padding: 0; margin: 0; }
+.search-results a {
+  display: grid;
+  gap: .15rem;
+  padding: .65rem 1.2rem;
+  border-top: 1px solid var(--line);
+  color: inherit;
+  line-height: 1.45;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.search-results a:hover, .search-results a:focus-visible { background: #f1f5f5; }
+.search-results a:focus-visible { outline-offset: -3px !important; }
+.search-source { color: var(--accent); font-size: .82rem; font-weight: 650; }
+.search-excerpt { font-size: .89rem; color: #435765; }
+.search-results mark { color: inherit; background: #e3e6e8; border-radius: .15em; }
+.search-more { margin: .7rem 1.2rem; }
+@media (max-width: 520px) {
+  #review-search { width: calc(100vw - 1rem); max-height: 86dvh; }
+  .search-fields { flex-wrap: wrap; }
+  .search-fields input { flex-basis: 100%; }
+  #open-review-search kbd { display: none; }
+}
+@media print { #open-review-search, #review-search[open] { display: none; } }

@@ -27,6 +27,7 @@
     }))
   }));
   setupQuiz(document.getElementById('lecture-mcq'), lectures, 0);
+  window.elecQuizCollections = {mcq: exams, 'lecture-mcq': lectures};
 
   function setupQuiz(panel, papers, wrongPenalty) {
     const selector = panel.querySelector('select');
@@ -53,6 +54,8 @@
 
     function question(item, i) {
       const card = element('fieldset', '', 'quiz-card');
+      card.id = panel.id + '-' + paper.id + '-q' + item.n;
+      card.tabIndex = -1;
       card.append(element('legend', 'Question ' + item.n));
       card.append(element('p', item.prompt, 'quiz-prompt'));
       if (item.code) card.append(element('pre', item.code));
